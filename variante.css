@@ -315,3 +315,15 @@ footer h2{max-width:18ch}
  .offer-ugc .fmt:has(> img[src*="formato-senza-parlato"]){grid-template-columns:1fr}
  .offer-ugc .fmt:has(> img[src*="formato-senza-parlato"]) img{width:72%;justify-self:start}
 }
+
+/* --- titoli a blocco in 4 punti + frase sulla foto dello showreel (16.12.2026) --- */
+.finder p,#lingua-titolo,#chi-titolo,#kit-titolo{display:inline-block;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;border:2px solid #0b0b0b;padding:.32em .6em .3em;margin:0 0 .6rem;color:#0b0b0b;box-shadow:4px 4px 0 #0b0b0b;opacity:1}
+.finder p,#lingua-titolo{background:#ffe14d;font-size:clamp(1.05rem,4.2vw,1.5rem);rotate:-1deg}
+#chi-titolo{display:block;width:fit-content;max-width:100%;background:#7fc4ff;font-size:clamp(1.7rem,6.4vw,3rem);rotate:-1deg}
+#kit-titolo{background:#ff5a1f;font-size:clamp(1.7rem,6.4vw,3rem);rotate:1deg}
+.sr-wrap{position:relative}
+.sr-wrap picture{display:block;height:100%}
+.sr-wrap .phrase{position:absolute;left:1.1rem;right:1.1rem;bottom:1.3rem;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.pb{margin:0;font:900 clamp(1.05rem,4.6vw,1.6rem)/1.08 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.01em;border:2px solid #0b0b0b;padding:.4em .65em .36em;max-width:100%;color:#0b0b0b;box-shadow:4px 4px 0 #0b0b0b}
+.pb1{background:#7fc4ff;rotate:1.2deg;font-size:clamp(1.2rem,5.4vw,1.9rem)}
+.pb2{background:#ff5a1f;rotate:-1deg;margin-left:.9rem;font-size:clamp(.95rem,4.3vw,1.4rem)}
