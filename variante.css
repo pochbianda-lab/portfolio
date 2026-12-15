@@ -327,3 +327,10 @@ footer h2{max-width:18ch}
 .pb{margin:0;font:900 clamp(1.05rem,4.6vw,1.6rem)/1.08 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.01em;border:2px solid #0b0b0b;padding:.4em .65em .36em;max-width:100%;color:#0b0b0b;box-shadow:4px 4px 0 #0b0b0b}
 .pb1{background:#7fc4ff;rotate:1.2deg;font-size:clamp(1.2rem,5.4vw,1.9rem)}
 .pb2{background:#ff5a1f;rotate:-1deg;margin-left:.9rem;font-size:clamp(.95rem,4.3vw,1.4rem)}
+
+/* --- hero H1: nome a blocchi + "In quattro lingue." a capo (16.12.2026) --- */
+h1{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin:0 0 .9rem;line-height:1}
+.h1a,.h1b{display:inline-block;font:900 clamp(2.4rem,12.5vw,3.4rem)/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.005em;color:#0b0b0b;border:2px solid #0b0b0b;padding:.16em .3em .12em;box-shadow:5px 5px 0 #0b0b0b}
+.h1a{background:#ffe14d;rotate:-1.5deg}
+.h1b{background:#7fc4ff;rotate:1deg;margin-left:.6rem}
+.statement>span{display:block;width:fit-content}
