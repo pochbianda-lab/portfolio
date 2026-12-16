@@ -16,7 +16,7 @@ document.querySelectorAll('.lang-btns').forEach(g => {
   const v = g.closest('.fmt-lang').querySelector('video');
   g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
     g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    v.pause(); v.poster = b.dataset.poster; v.src = b.dataset.video; v.setAttribute('aria-label', 'Esempio UGC, ' + b.dataset.label); v.load(); v.play().catch(() => {});
+    v.pause(); v.poster = b.dataset.poster; v.src = b.dataset.video; v.setAttribute('aria-label', ({en: 'UGC example, ', de: 'UGC-Beispiel, ', fr: 'Exemple UGC, '}[document.documentElement.lang] || 'Esempio UGC, ') + b.dataset.label); v.load(); v.play().catch(() => {});
   }));
 });
 // filtri dentro Prodotti: ogni filtro mostra solo i suoi video
@@ -26,7 +26,7 @@ function filtra(sub) {
   grp.querySelectorAll('.subfilter button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sub === sub)));
   let n = 0;
   grp.querySelectorAll('.clip').forEach(c => { const ok = !sub || c.dataset.sub === sub; c.hidden = !ok; if (ok) n++; if (!ok) { const v = c.querySelector('video'); if (v) v.pause(); } });
-  const cnt = grp.querySelector('[data-count]'); if (cnt) cnt.textContent = n + ' video';
+  const cnt = grp.querySelector('[data-count]'); if (cnt) cnt.textContent = n + ' ' + ({en: 'videos', de: 'Videos', fr: 'vidéos'}[document.documentElement.lang] || 'video');
   const row = grp.querySelector('.row'); if (row) row.scrollLeft = 0;
 }
 if (grp) grp.querySelectorAll('.subfilter button').forEach(b => b.addEventListener('click', () => filtra(b.dataset.sub)));
