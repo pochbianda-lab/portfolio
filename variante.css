@@ -334,3 +334,22 @@ h1{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin:0
 .h1a{background:#ffe14d;rotate:-1.5deg}
 .h1b{background:#7fc4ff;rotate:1deg;margin-left:.6rem}
 .statement>span{display:block;width:fit-content}
+
+/* giro 17.12: i 3 loghi social centrati sotto i contatti */
+.contact .socials{width:100%;justify-content:center}
+/* bottone "Guarda un esempio!" */
+/* bottone sopra l'immagine della card sketch, in basso a destra */
+.sketch-visual{position:relative;margin:0 0 .8rem}
+.sketch-visual>img{display:block;margin:0}
+.sketch-example{position:absolute;right:.6rem;bottom:.6rem;margin:0}
+.sketch-example .button{padding:.55rem 1rem;font-size:.95rem}
+.sketch-example .button{background:#ffe14d;color:#0b0b0b;border:2px solid #0b0b0b;box-shadow:3px 3px 0 #0b0b0b}
+/* giro 17.12, scelte di Paolo */
+/* 4B: "Prezzi da" in riquadro bianco con bordo arancione spesso, mobile e desktop */
+.actions .link{background:#fff;color:#0b0b0b;border:3px solid #ff5a1f;border-radius:.6rem;padding:.45rem .95rem;text-decoration:none;display:inline-block}
+@media (max-width:900px){
+ /* P1 (predefinita): foto normale, senza bordo ne' inclinazione, ingrandita come nelle opzioni */
+ .hero-portrait{width:135%}
+ /* P2 (solo prova, classe sul <body>): contorno adesivo bianco che segue la sagoma + ombra nera */
+ body.p2 .hero-portrait{width:135%;transform:rotate(-2deg);filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(7px 8px 0 #0b0b0b)}
+}
