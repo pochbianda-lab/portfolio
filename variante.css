@@ -338,15 +338,16 @@ h1{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin:0
 /* giro 17.12: i 3 loghi social centrati sotto i contatti */
 .contact .socials{width:100%;justify-content:center}
 /* bottone "Guarda un esempio!" */
-/* bottone sopra l'immagine della card sketch, in basso a destra */
-.sketch-visual{position:relative;margin:0 0 .8rem}
+/* giro 17.12b: immagine sketch senza bottone sopra */
+.sketch-visual{margin:0 0 .8rem}
 .sketch-visual>img{display:block;margin:0}
-.sketch-example{position:absolute;right:.6rem;bottom:.6rem;margin:0}
+/* pubblicazione 17.12b: bottone sotto i 3 paragrafi, a destra, sopra la riga dei prezzi */
+.sketch-example{display:flex;justify-content:flex-end;margin:.2rem 0 .9rem}
 .sketch-example .button{padding:.55rem 1rem;font-size:.95rem}
 .sketch-example .button{background:#ffe14d;color:#0b0b0b;border:2px solid #0b0b0b;box-shadow:3px 3px 0 #0b0b0b}
 /* giro 17.12, scelte di Paolo */
-/* 4B: "Prezzi da" in riquadro bianco con bordo arancione spesso, mobile e desktop */
-.actions .link{background:#fff;color:#0b0b0b;border:3px solid #ff5a1f;border-radius:.6rem;padding:.45rem .95rem;text-decoration:none;display:inline-block}
+/* pubblicazione 17.12b: "Prezzi da" = proposta q1, adesivo giallo storto, bordo e ombra neri, mobile e desktop */
+.actions .link{background:#ffe14d;color:#0b0b0b;border:2px solid #0b0b0b;border-radius:.3rem;padding:.45rem .9rem;font-weight:850;text-decoration:none;display:inline-block;rotate:-3deg;box-shadow:4px 4px 0 #0b0b0b}
 @media (max-width:900px){
  /* P1 (predefinita): foto normale, senza bordo ne' inclinazione, ingrandita come nelle opzioni */
  .hero-portrait{width:135%}
