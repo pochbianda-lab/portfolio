@@ -383,3 +383,20 @@ h1{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin:0
  .sketch-example .button{padding:.45rem .8rem;font-size:.9rem;white-space:normal;max-width:7.2rem;text-align:center;line-height:1.15}
  html[lang=en] .sketch-example .button{white-space:nowrap;max-width:none}
 }
+
+/* hero mobile 18.12: 1B, video portfolio piu' grande e foto grande, bottoni sulla felpa (solo mobile) */
+@media (max-width:640px){
+ /* 1B: entrambi maxi, quasi 50/50 */
+ .hero{display:block;position:relative}
+ .hero-copy{display:contents}
+ h1{margin-bottom:.45rem}
+ .h1a,.h1b{font-size:2.35rem}
+ .offer-line{margin-bottom:.35rem}
+ .statement{margin-bottom:.45rem}
+ .hero-media{position:relative;display:block;height:262px;margin-top:.35rem}
+ .hero-portrait{position:absolute;right:-2.6rem;bottom:-22px;width:236px!important;max-width:none;margin:0}
+ .phone{position:absolute;left:0;bottom:10px;width:134px;margin:0;z-index:2}
+ .actions{position:absolute;z-index:3;right:.1rem;bottom:8px;width:190px;display:flex;flex-direction:column;align-items:center;gap:.35rem}
+ .actions .button{font-size:.8rem;padding:.42rem .65rem}
+ .actions .link{font-size:.8rem;padding:.3rem .5rem}
+}
