@@ -354,3 +354,32 @@ h1{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin:0
  /* P2 (solo prova, classe sul <body>): contorno adesivo bianco che segue la sagoma + ombra nera */
  body.p2 .hero-portrait{width:135%;transform:rotate(-2deg);filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(7px 8px 0 #0b0b0b)}
 }
+
+/* ritocchi finali 17.12: hero iPhone in una schermata (solo fino a 640px, desktop invariato) */
+@media (max-width:640px){
+ .top .wrap{padding-block:.5rem}
+ .menu-m{padding-bottom:.45rem}
+ .menu-m a{min-height:34px}
+ .hero{margin-top:.5rem;padding-top:.8rem}
+ h1{gap:.35rem;margin-bottom:.6rem}
+ .h1a,.h1b{font-size:2.6rem}
+ .offer-line{margin-bottom:.5rem}
+ .statement{margin-bottom:.6rem}
+ .followers{margin-bottom:.55rem}
+ .actions{flex-wrap:nowrap;justify-content:flex-start;gap:.5rem .9rem}
+ .actions .button{padding:.55rem .9rem;font-size:.95rem;white-space:nowrap}
+ .actions .link{padding:.4rem .7rem;font-size:.95rem;white-space:nowrap}
+ .hero-media{margin-top:.45rem;grid-template-columns:27% 1fr}
+ .hero-portrait{width:62%!important;margin-right:-.9rem}
+}
+/* ritocchi finali 17.12: 3° paragrafo e bottone sketch affiancati */
+.offer-sketch .offer-text{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:end}
+.offer-sketch .offer-text>p{grid-column:1/-1}
+.offer-sketch .offer-text>p:nth-last-child(2){grid-column:1;margin-bottom:.9rem}
+.offer-sketch .offer-text>.sketch-example{grid-column:2;margin:.2rem 0 .9rem}
+.sketch-example .button{flex-shrink:0;white-space:nowrap}
+@media (max-width:640px){
+ .offer-sketch .offer-text{column-gap:12px}
+ .sketch-example .button{padding:.45rem .8rem;font-size:.9rem;white-space:normal;max-width:7.2rem;text-align:center;line-height:1.15}
+ html[lang=en] .sketch-example .button{white-space:nowrap;max-width:none}
+}
