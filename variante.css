@@ -400,3 +400,15 @@ h1{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin:0
  .actions .button{font-size:.8rem;padding:.42rem .65rem}
  .actions .link{font-size:.8rem;padding:.3rem .5rem}
 }
+
+/* logo header 22.12: cerchio PB accanto a "Poch" */
+.brand{display:inline-flex;align-items:center;gap:.4rem;flex:none}
+.brand .brand-logo{display:block;width:auto;height:42px;flex:none}
+@media (max-width:640px){
+ .top .wrap{gap:.45rem}
+ .top .button{flex:none;white-space:nowrap}
+ .brand{font-size:1.55rem}
+ .brand .brand-logo{height:40px}
+ /* DE: "Arbeite mit mir!" e' piu' lungo e a 375px usciva di 2px; solo in tedesco il bottone e' un po' piu' stretto */
+ html[lang=de] .top .button{padding-inline:.8rem}
+}
