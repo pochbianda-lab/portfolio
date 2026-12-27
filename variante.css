@@ -964,3 +964,32 @@ footer .button.light:hover{background:var(--o2)}
 .followers li>*{background:linear-gradient(120deg,var(--o1),var(--o2))!important;border-color:transparent!important;color:#0e0e0e!important}
 .followers li > * > span{opacity:1}
 .followers a:hover{background:linear-gradient(120deg,var(--o2),var(--o1))!important}
+
+/* K: tipi di video arancioni come i social della prima pagina */
+.finder a{background:linear-gradient(120deg,var(--o1),var(--o2));border-color:transparent;color:#0e0e0e}
+.finder a:hover{background:linear-gradient(120deg,var(--o2),var(--o1))}
+
+/* K: About me come la prima pagina, sfondo nero, titolo arancione, testo bianco */
+#chi-sono.about{
+  background:var(--nero);
+  color:#fff;
+  border-radius:1.8rem;
+  padding:clamp(1.4rem,4vw,3rem);
+  margin-top:1.5rem;
+}
+#chi-sono #chi-titolo{color:#f8783e}
+#chi-sono .about-intro p{color:#fff}
+
+/* L: solo i blocchi dei prezzi, sfondo nero, nomi in arancione, importi in bianco */
+.offer dl{
+  background:var(--nero);
+  color:#fff;
+  border-radius:1rem;
+  padding:.35rem 1rem .55rem;
+  margin-top:1rem;
+}
+.offer dl div{border-top-color:rgba(255,255,255,.18)}
+.offer dl div:first-child{border-top-color:transparent}
+.offer dt{color:#f8783e}
+.offer dd{color:#fff}
+.offer dd.chip{background:linear-gradient(120deg,var(--o1),var(--o2));border-color:transparent;color:#0e0e0e}
