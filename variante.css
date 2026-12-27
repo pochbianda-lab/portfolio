@@ -913,3 +913,54 @@ footer .button.light:hover{background:var(--o2)}
 /* H: sfondo arancione sfumato, scritta nera */
 .langs-overlay .langs-title{background:var(--nero)!important;color:#fff!important;box-shadow:none!important;border:0!important}
 .langs-list li,.langs-list li:nth-child(n){background:linear-gradient(120deg,var(--o1),var(--o2))!important;color:var(--nero)!important;box-shadow:none!important;border:0!important}
+
+/* Footer proposto: da 701px in su, griglia a due colonne. La frase resta a sinistra, i contatti a destra, e non possono scendere sotto. */
+@media (min-width: 701px) {
+  footer .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 1.5rem;
+    row-gap: 1.5rem;
+  }
+  .contact-head {
+    min-width: 0;
+  }
+  footer .contact {
+    justify-self: end;
+    width: max-content;
+    max-width: 100%;
+  }
+}
+/* Sotto circa 980px la foto del footer si riduce, cosi la frase ha piu spazio e non si stringe troppo. */
+@media (min-width: 701px) and (max-width: 980px) {
+  footer .wrap { column-gap: 1rem; }
+  .contact-photo,
+  .contact-photo img { width: 96px; }
+  .contact-photo img { height: 124px; }
+  .contact-head { gap: 0.8rem; }
+}
+
+
+/* G: solo UGC videos - Comedy Sketches in arancione; bottone prezzi dritto */
+.offer-line{color:#f8783e}
+.actions .link{rotate:0deg}
+
+
+/* H: lo sfondo nero di "Not just a comedian" finisce a fine scritta */
+/* H: lo sfondo nero di Not just a comedian finisce a fine scritta */
+.phrase .pb1{width:fit-content;max-width:100%;}
+
+.phrase .pb1{width:max-content;max-width:100%;}
+
+/* PC: Comedy Sketches resta sulla seconda riga, sotto UGC Videos and */
+@media (min-width: 1100px) {
+  .offer-line{font-size:2.05rem}
+}
+
+
+/* Social in arancione come proposta A */
+.followers li>*{background:linear-gradient(120deg,var(--o1),var(--o2))!important;border-color:transparent!important;color:#0e0e0e!important}
+.followers li > * > span{opacity:1}
+.followers a:hover{background:linear-gradient(120deg,var(--o2),var(--o1))!important}
