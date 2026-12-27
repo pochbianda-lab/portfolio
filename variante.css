@@ -412,3 +412,504 @@ h1{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin:0
  /* DE: "Arbeite mit mir!" e' piu' lungo e a 375px usciva di 2px; solo in tedesco il bottone e' un po' piu' stretto */
  html[lang=de] .top .button{padding-inline:.8rem}
 }
+
+
+/* ===== Mix 1 (27.12): prima pagina PC, cerchio abbassato ===== */
+.hero-text{display:contents}
+/* Proposta: logo POCH BIANDA grande in alto a sinistra, video sotto, volto al centro, info a destra */
+h1#nome{display:block}
+.hero-word{display:block;width:auto;height:auto;max-width:100%}
+
+@media (min-width:901px){
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,21fr) minmax(0,41fr) minmax(0,38fr);
+    grid-template-rows:auto 1fr;
+    grid-template-areas:
+      "title face info"
+      "phone face info";
+    align-items:stretch;
+    column-gap:.6rem;
+    row-gap:1.1rem;
+    padding-top:1.6rem;
+    padding-inline:1.6rem;
+    padding-bottom:0;
+  }
+  h1#nome{grid-area:title;margin:0;align-self:start;justify-self:start}
+  .hero-word{width:100%;max-width:236px}
+  .hero-media{display:contents}
+  .phone{grid-area:phone;align-self:end;justify-self:start;width:100%;max-width:196px;margin:0}
+  .hero-portrait{grid-area:face;align-self:end;justify-self:center;width:100%;max-width:470px;margin-inline:0}
+  .hero-copy{grid-area:info;display:flex;flex-direction:column;align-items:flex-start;padding:.2rem 0 1.6rem;min-width:0}
+  .offer-line{margin:0 0 .9rem;font-size:1.45rem;line-height:1.2}
+  .statement{margin:0 0 .8rem;font-size:1.9rem}
+  .followers{margin-top:auto;margin-bottom:.8rem;flex-wrap:wrap;gap:.3rem}
+  .followers li>*{padding:.26rem .5rem .26rem .42rem;font-size:.86rem}
+  .actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.65rem .8rem}
+  .actions .button,.actions .link{white-space:nowrap}
+}
+@media (max-width:900px){
+  .hero{
+    display:grid;
+    grid-template-columns:36% minmax(0,1fr);
+    grid-template-areas:
+      "title face"
+      "phone text"
+      "phone text"
+      "followers followers"
+      "actions actions";
+    align-items:start;
+    column-gap:.6rem;
+    row-gap:0;
+    position:relative;
+    padding:.7rem .8rem .7rem;
+    overflow:hidden;
+  }
+  .hero-copy,.hero-media{display:contents}
+  h1#nome{grid-area:title;margin:.35rem 0 0;align-self:start;justify-self:start}
+  .hero-word{width:124px}
+  .hero-portrait{grid-area:face;position:relative;right:-.15rem;bottom:0;width:196px!important;max-width:none;margin:0 0 .3rem;align-self:start;justify-self:end}
+  .phone{grid-area:phone;position:relative;left:auto;bottom:auto;width:112px;margin:.2rem 0 .6rem;align-self:start;justify-self:start}
+  .hero-text{grid-area:text;display:flex;flex-direction:column;justify-content:center;align-self:stretch;padding:.2rem 0 .6rem}
+  .offer-line{grid-area:auto;margin:.2rem 0 .35rem;align-self:start;font-size:.98rem;line-height:1.2}
+  .statement{grid-area:statement;margin:0 0 .2rem;align-self:start;font-size:1.02rem;line-height:1.18}
+  .followers{grid-area:followers;margin:.1rem 0 .45rem;flex-wrap:nowrap;align-self:start}
+  .actions{grid-area:actions;position:static;right:auto;bottom:auto;width:auto;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:.4rem .65rem;margin:0;align-self:start}
+  .actions .button{font-size:.8rem;padding:.38rem .62rem;white-space:nowrap}
+  .actions .link{font-size:.8rem;padding:.26rem .5rem;white-space:nowrap}
+}
+@media (min-width:601px) and (max-width:900px){
+  .hero{grid-template-columns:34% minmax(0,1fr);padding:1.1rem 1.4rem 1.1rem;column-gap:1.2rem}
+  .hero-word{width:190px}
+  .hero-portrait{width:290px!important;right:0}
+  .phone{width:160px}
+  .offer-line{font-size:1.2rem}
+  .statement{font-size:1.3rem}
+  .actions .button,.actions .link{font-size:.95rem}
+}
+
+/* Proposta A: informazioni come un unico blocco compatto, centrato nella colonna destra */
+@media (min-width:901px){
+  .hero-copy{justify-content:center;align-items:stretch;padding:.2rem 0 1.6rem}
+  .offer-line{font-size:1.6rem;margin:0 0 1rem}
+  .statement{font-size:2.15rem;line-height:1.2;margin:0 0 1.5rem;max-width:none}
+  .followers{margin:0 0 1.1rem;gap:.25rem;flex-wrap:wrap}
+  .followers li>*{padding:.32rem .46rem .32rem .4rem;font-size:.86rem}
+  .followers b{font-size:1.05rem}
+  .actions{gap:.7rem 1rem}
+  .actions .button{font-size:1.05rem;padding:.7rem 1.15rem}
+  .actions .link{font-size:1.05rem;padding:.55rem 1rem}
+}
+@media (max-width:600px){
+  .hero{
+    grid-template-columns:40% minmax(0,1fr);
+    grid-template-areas:
+      "title face"
+      "text face"
+      "phone followers"
+      "phone actions";
+    column-gap:.7rem;
+  }
+  .hero-word{width:136px}
+  .hero-text{align-self:start;justify-content:flex-start;padding:.9rem 0 .8rem}
+  .offer-line{font-size:.95rem;line-height:1.15;margin:0 0 .4rem}
+  .statement{font-size:1rem;line-height:1.14;margin:0}
+  .followers{flex-direction:column;align-items:stretch;align-self:start;gap:.4rem;margin:.2rem 0 .7rem}
+  .followers li>*{display:flex;padding:.34rem .6rem .34rem .5rem}
+  .followers b{font-size:.92rem}
+  .followers li > * > span{font-size:.78rem}
+  .actions{flex-direction:column;align-items:stretch;align-self:start;gap:.65rem;margin:0 0 .4rem}
+  .actions .button{justify-content:center;text-align:center;font-size:.9rem;padding:.5rem .8rem}
+  .actions .link{text-align:center;font-size:.9rem;padding:.36rem .65rem}
+}
+/* Proposta sobria 1: gerarchia. La frase principale diventa la piu grande, la descrizione piu piccola e leggera */
+@media (min-width:901px){
+  .offer-line{font-size:2.5rem;font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:0 0 .9rem}
+  .statement{font-size:1.3rem;font-weight:500;line-height:1.35;margin:0 0 1.6rem}
+}
+
+
+/* Opzione 4: video al centro, sfondo nero, scritta bianca */
+@media (min-width:901px){
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,29fr) minmax(0,30fr) minmax(0,41fr);
+    grid-template-rows:auto 1fr;
+    grid-template-areas:
+      "title phone face"
+      "info phone face";
+    align-items:stretch;
+    column-gap:1.2rem;
+    row-gap:1rem;
+    background:#0e0e0e;
+    border-radius:1.8rem;
+    padding:1.6rem 2rem 0;
+    overflow:hidden;
+  }
+  h1#nome{grid-area:title;margin:0;align-self:start;justify-self:start}
+  .hero-word{width:230px;max-width:100%}
+  .hero-media{display:contents}
+  .phone{grid-area:phone;align-self:center;justify-self:center;width:100%;max-width:262px;margin:0 0 1.4rem;border-color:#fff;box-shadow:0 0 0 3px #0e0e0e, 0 22px 50px rgba(0,0,0,.6)}
+  .hero-portrait{grid-area:face;align-self:end;justify-self:center;width:100%;max-width:470px;margin:0;filter:none;transform:none}
+  .hero-copy{grid-area:info;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 0 1.8rem;min-width:0;color:#fff}
+  .offer-line{font-size:2.25rem;font-weight:900;line-height:1.06;letter-spacing:-.02em;margin:0 0 .8rem;color:#fff}
+  .statement{font-size:1.2rem;font-weight:500;line-height:1.35;margin:0 0 1.2rem;color:#f1f1f1}
+  .statement>span{box-shadow:none;text-decoration:underline;text-decoration-color:#ffe14d;text-decoration-thickness:.12em;text-underline-offset:.12em}
+  .followers{margin:0 0 1.1rem;flex-wrap:wrap;gap:.3rem}
+  .followers li>*{background:#fff;border-color:#fff;color:#0b0b0b}
+  .actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.7rem 1rem}
+  .actions .button{background:#fff;color:#0b0b0b}
+}
+
+
+/* Mix 1 PC: sfondo nero, cerchio arancione morbido dietro il ritratto */
+@media (min-width:901px){
+  .hero{position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;width:600px;height:600px;border-radius:50%;right:-40px;top:96px;background:radial-gradient(circle at 45% 40%,var(--o2),var(--o1) 72%)}
+}
+
+/* ===== Mix 1: prima pagina telefono/tablet (fino a 900px) ===== */
+.hero-text{display:contents}
+/* Proposta: logo POCH BIANDA grande in alto a sinistra, video sotto, volto al centro, info a destra */
+h1#nome{display:block}
+.hero-word{display:block;width:auto;height:auto;max-width:100%}
+
+@media (min-width:901px){
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,21fr) minmax(0,41fr) minmax(0,38fr);
+    grid-template-rows:auto 1fr;
+    grid-template-areas:
+      "title face info"
+      "phone face info";
+    align-items:stretch;
+    column-gap:.6rem;
+    row-gap:1.1rem;
+    padding-top:1.6rem;
+    padding-inline:1.6rem;
+    padding-bottom:0;
+  }
+  h1#nome{grid-area:title;margin:0;align-self:start;justify-self:start}
+  .hero-word{width:100%;max-width:236px}
+  .hero-media{display:contents}
+  .phone{grid-area:phone;align-self:end;justify-self:start;width:100%;max-width:196px;margin:0}
+  .hero-portrait{grid-area:face;align-self:end;justify-self:center;width:100%;max-width:470px;margin-inline:0}
+  .hero-copy{grid-area:info;display:flex;flex-direction:column;align-items:flex-start;padding:.2rem 0 1.6rem;min-width:0}
+  .offer-line{margin:0 0 .9rem;font-size:1.45rem;line-height:1.2}
+  .statement{margin:0 0 .8rem;font-size:1.9rem}
+  .followers{margin-top:auto;margin-bottom:.8rem;flex-wrap:wrap;gap:.3rem}
+  .followers li>*{padding:.26rem .5rem .26rem .42rem;font-size:.86rem}
+  .actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.65rem .8rem}
+  .actions .button,.actions .link{white-space:nowrap}
+}
+@media (max-width:900px){
+  .hero{
+    display:grid;
+    grid-template-columns:36% minmax(0,1fr);
+    grid-template-areas:
+      "title face"
+      "phone text"
+      "phone text"
+      "followers followers"
+      "actions actions";
+    align-items:start;
+    column-gap:.6rem;
+    row-gap:0;
+    position:relative;
+    padding:.7rem .8rem .7rem;
+    overflow:hidden;
+  }
+  .hero-copy,.hero-media{display:contents}
+  h1#nome{grid-area:title;margin:.35rem 0 0;align-self:start;justify-self:start}
+  .hero-word{width:124px}
+  .hero-portrait{grid-area:face;position:relative;right:-.15rem;bottom:0;width:196px!important;max-width:none;margin:0 0 .3rem;align-self:start;justify-self:end}
+  .phone{grid-area:phone;position:relative;left:auto;bottom:auto;width:112px;margin:.2rem 0 .6rem;align-self:start;justify-self:start}
+  .hero-text{grid-area:text;display:flex;flex-direction:column;justify-content:center;align-self:stretch;padding:.2rem 0 .6rem}
+  .offer-line{grid-area:auto;margin:.2rem 0 .35rem;align-self:start;font-size:.98rem;line-height:1.2}
+  .statement{grid-area:statement;margin:0 0 .2rem;align-self:start;font-size:1.02rem;line-height:1.18}
+  .followers{grid-area:followers;margin:.1rem 0 .45rem;flex-wrap:nowrap;align-self:start}
+  .actions{grid-area:actions;position:static;right:auto;bottom:auto;width:auto;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:.4rem .65rem;margin:0;align-self:start}
+  .actions .button{font-size:.8rem;padding:.38rem .62rem;white-space:nowrap}
+  .actions .link{font-size:.8rem;padding:.26rem .5rem;white-space:nowrap}
+}
+@media (min-width:601px) and (max-width:900px){
+  .hero{grid-template-columns:34% minmax(0,1fr);padding:1.1rem 1.4rem 1.1rem;column-gap:1.2rem}
+  .hero-word{width:190px}
+  .hero-portrait{width:290px!important;right:0}
+  .phone{width:160px}
+  .offer-line{font-size:1.2rem}
+  .statement{font-size:1.3rem}
+  .actions .button,.actions .link{font-size:.95rem}
+}
+
+/* Proposta B: informazioni distribuite dall'alto al basso, follower in colonna, bottoni larghi quanto la colonna, uno sotto l'altro */
+@media (min-width:901px){
+  .hero-copy{justify-content:space-between;align-items:stretch;padding:.2rem 0 1.9rem}
+  .offer-line{font-size:1.6rem;margin:0}
+  .statement{font-size:2.1rem;line-height:1.2;margin:0;max-width:none}
+  .followers{margin:0;flex-direction:column;align-items:stretch;gap:.5rem}
+  .followers li>*{display:flex;padding:.42rem .85rem .42rem .7rem;font-size:1rem}
+  .followers b{font-size:1.1rem}
+  .followers li > * > span{font-size:.95rem}
+  .actions{display:flex;flex-direction:column;align-items:stretch;gap:.85rem}
+  .actions .button{width:100%;text-align:center;font-size:1.02rem;padding:.75rem .6rem}
+  .actions .link{width:100%;text-align:center;font-size:1.02rem;padding:.6rem .5rem}
+}
+@media (max-width:600px){
+  .hero{
+    grid-template-columns:38% minmax(0,1fr);
+    grid-template-areas:
+      "title face"
+      "followers face"
+      "phone text"
+      "phone actions";
+    column-gap:.7rem;
+  }
+  .hero-word{width:130px}
+  .followers{flex-direction:column;align-items:stretch;align-self:center;gap:.4rem;margin:.6rem .4rem .6rem 0}
+  .followers li>*{display:flex;padding:.32rem .55rem .32rem .48rem}
+  .followers b{font-size:.9rem}
+  .followers li > * > span{font-size:.76rem}
+  .hero-text{justify-content:center;padding:.2rem 0 .5rem}
+  .offer-line{font-size:1.02rem}
+  .statement{font-size:1.08rem}
+  .actions{flex-direction:column;align-items:stretch;align-self:center;gap:.6rem;margin:.1rem 0 .3rem}
+  .actions .button{text-align:center;font-size:.86rem;padding:.5rem .5rem}
+  .actions .link{text-align:center;font-size:.86rem;padding:.36rem .4rem}
+}
+
+/* Telefono B: i tre riquadri follower sotto il logo piu' larghi, stessa misura, testo tutto dentro */
+@media (max-width:600px){
+  .followers{margin-right:-.45rem}
+  .followers li>*{padding-left:.3rem;padding-right:.3rem;gap:.2rem;white-space:nowrap}
+  .followers svg{width:13px;height:13px}
+}
+
+
+/* Opzione 4 telefono: video al centro, sfondo nero, scritta bianca */
+@media (max-width:900px){
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,36fr) minmax(0,64fr);
+    grid-template-areas:
+      "title face"
+      "phone face"
+      "phone text"
+      "followers actions";
+    align-items:start;
+    column-gap:.6rem;
+    row-gap:0;
+    position:relative;
+    background:#0e0e0e;
+    border-radius:1.3rem;
+    padding:.8rem .8rem .9rem;
+    overflow:hidden;
+    color:#fff;
+  }
+  .hero-copy,.hero-media{display:contents}
+  h1#nome{grid-area:title;margin:.2rem 0 0;align-self:start;justify-self:start}
+  .hero-word{width:124px}
+  .hero-portrait{grid-area:face;position:relative;right:-.5rem;bottom:0;width:215px!important;max-width:none;margin:0;align-self:end;justify-self:end;filter:none;transform:none}
+  .phone{grid-area:phone;position:relative;left:auto;bottom:auto;width:124px;margin:.6rem 0 0;align-self:start;justify-self:start;border-color:#fff}
+  .hero-text{grid-area:text;display:flex;flex-direction:column;justify-content:flex-end;align-self:stretch;padding:.5rem 0 .2rem}
+  .offer-line{grid-area:auto;margin:0 0 .35rem;align-self:start;font-size:1.08rem;line-height:1.14;font-weight:900;color:#fff}
+  .statement{grid-area:auto;margin:0;align-self:start;font-size:.92rem;line-height:1.25;font-weight:500;color:#f1f1f1}
+  .statement>span{box-shadow:none;text-decoration:underline;text-decoration-color:#ffe14d;text-decoration-thickness:.12em;text-underline-offset:.12em}
+  .followers{grid-area:followers;flex-direction:column;align-items:stretch;align-self:center;gap:.4rem;margin:.8rem .2rem 0 0}
+  .followers li>*{display:flex;padding:.32rem .4rem .32rem .36rem;white-space:nowrap;background:#fff;border-color:#fff;color:#0b0b0b;gap:.2rem}
+  .followers b{font-size:.9rem}
+  .followers li > * > span{font-size:.76rem}
+  .followers svg{width:13px;height:13px}
+  .actions{grid-area:actions;position:static;right:auto;bottom:auto;width:auto;display:flex;flex-direction:column;align-items:stretch;align-self:center;gap:.6rem;margin:.8rem 0 0}
+  .actions .button{text-align:center;justify-content:center;font-size:.86rem;padding:.5rem .5rem;background:#fff;color:#0b0b0b;white-space:nowrap}
+  .actions .link{text-align:center;font-size:.86rem;padding:.36rem .4rem;white-space:nowrap}
+}
+
+/* Opzione 4 telefono, rivista: nome in alto, video grande al centro davanti, volto dietro a destra */
+@media (max-width:600px){
+  .hero{
+    grid-template-columns:minmax(0,50fr) minmax(0,50fr);
+    grid-template-areas:
+      "title title"
+      "phone face"
+      "text text"
+      "followers actions";
+    padding:.9rem .9rem 1rem;
+  }
+  h1#nome{justify-self:center;margin:0 0 .2rem}
+  .hero-word{width:190px}
+  .phone{width:176px;margin:.4rem 0 0 .4rem;justify-self:start;align-self:center;z-index:3;rotate:-3deg}
+  .hero-portrait{grid-area:face;width:230px!important;right:-1.2rem;align-self:end;justify-self:end;margin:0 0 -.2rem;z-index:1}
+  .hero-text{grid-area:text;padding:.9rem 0 0;align-items:flex-start}
+  .offer-line{font-size:1.45rem;line-height:1.1;margin:0 0 .35rem}
+  .statement{font-size:1rem}
+  .followers{margin:.9rem .6rem 0 0}
+  .actions{margin:.9rem 0 0}
+}
+
+@media (max-width:600px){
+  .hero{padding:.7rem .9rem .8rem}
+  .hero-word{width:164px}
+  .phone{width:156px;margin:.3rem 0 0 .3rem}
+  .hero-portrait{width:210px!important}
+  .hero-text{padding:.7rem 0 0}
+  .offer-line{font-size:1.35rem}
+  .followers{margin:.7rem .6rem 0 0}
+  .actions{margin:.7rem 0 0}
+}
+@media (max-width:380px){
+  .hero-word{width:150px}
+  .phone{width:146px}
+  .hero-portrait{width:200px!important}
+}
+
+
+/* Mix 1 telefono: sfondo nero, cerchio arancione morbido dietro il ritratto */
+@media (max-width:900px){
+  .hero{isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;width:262px;height:262px;border-radius:50%;right:-36px;top:146px;background:radial-gradient(circle at 45% 40%,var(--o2),var(--o1) 72%)}
+}
+@media (max-width:380px){
+  .hero::before{width:246px;height:246px;right:-34px;top:136px}
+}
+
+/* ===== Mix 1: di nuovo solo le regole PC (da 901px) della prima pagina ===== */
+
+/* PC: annulla le regole desktop dell'anteprima telefono (proposta B) che la prima pagina PC non ridefinisce */
+@media (min-width:901px){
+  .followers{flex-direction:row;align-items:normal}
+  .followers li>*{display:inline-flex}
+  .followers li > * > span{font-size:.85rem}
+  .actions .button,.actions .link{width:auto;text-align:start}
+}
+@media (min-width:901px){
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,21fr) minmax(0,41fr) minmax(0,38fr);
+    grid-template-rows:auto 1fr;
+    grid-template-areas:
+      "title face info"
+      "phone face info";
+    align-items:stretch;
+    column-gap:.6rem;
+    row-gap:1.1rem;
+    padding-top:1.6rem;
+    padding-inline:1.6rem;
+    padding-bottom:0;
+  }
+  h1#nome{grid-area:title;margin:0;align-self:start;justify-self:start}
+  .hero-word{width:100%;max-width:236px}
+  .hero-media{display:contents}
+  .phone{grid-area:phone;align-self:end;justify-self:start;width:100%;max-width:196px;margin:0}
+  .hero-portrait{grid-area:face;align-self:end;justify-self:center;width:100%;max-width:470px;margin-inline:0}
+  .hero-copy{grid-area:info;display:flex;flex-direction:column;align-items:flex-start;padding:.2rem 0 1.6rem;min-width:0}
+  .offer-line{margin:0 0 .9rem;font-size:1.45rem;line-height:1.2}
+  .statement{margin:0 0 .8rem;font-size:1.9rem}
+  .followers{margin-top:auto;margin-bottom:.8rem;flex-wrap:wrap;gap:.3rem}
+  .followers li>*{padding:.26rem .5rem .26rem .42rem;font-size:.86rem}
+  .actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.65rem .8rem}
+  .actions .button,.actions .link{white-space:nowrap}
+}
+@media (min-width:901px){
+  .hero-copy{justify-content:center;align-items:stretch;padding:.2rem 0 1.6rem}
+  .offer-line{font-size:1.6rem;margin:0 0 1rem}
+  .statement{font-size:2.15rem;line-height:1.2;margin:0 0 1.5rem;max-width:none}
+  .followers{margin:0 0 1.1rem;gap:.25rem;flex-wrap:wrap}
+  .followers li>*{padding:.32rem .46rem .32rem .4rem;font-size:.86rem}
+  .followers b{font-size:1.05rem}
+  .actions{gap:.7rem 1rem}
+  .actions .button{font-size:1.05rem;padding:.7rem 1.15rem}
+  .actions .link{font-size:1.05rem;padding:.55rem 1rem}
+}
+@media (min-width:901px){
+  .offer-line{font-size:2.5rem;font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:0 0 .9rem}
+  .statement{font-size:1.3rem;font-weight:500;line-height:1.35;margin:0 0 1.6rem}
+}
+@media (min-width:901px){
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0,29fr) minmax(0,30fr) minmax(0,41fr);
+    grid-template-rows:auto 1fr;
+    grid-template-areas:
+      "title phone face"
+      "info phone face";
+    align-items:stretch;
+    column-gap:1.2rem;
+    row-gap:1rem;
+    background:#0e0e0e;
+    border-radius:1.8rem;
+    padding:1.6rem 2rem 0;
+    overflow:hidden;
+  }
+  h1#nome{grid-area:title;margin:0;align-self:start;justify-self:start}
+  .hero-word{width:230px;max-width:100%}
+  .hero-media{display:contents}
+  .phone{grid-area:phone;align-self:center;justify-self:center;width:100%;max-width:262px;margin:0 0 1.4rem;border-color:#fff;box-shadow:0 0 0 3px #0e0e0e, 0 22px 50px rgba(0,0,0,.6)}
+  .hero-portrait{grid-area:face;align-self:end;justify-self:center;width:100%;max-width:470px;margin:0;filter:none;transform:none}
+  .hero-copy{grid-area:info;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 0 1.8rem;min-width:0;color:#fff}
+  .offer-line{font-size:2.25rem;font-weight:900;line-height:1.06;letter-spacing:-.02em;margin:0 0 .8rem;color:#fff}
+  .statement{font-size:1.2rem;font-weight:500;line-height:1.35;margin:0 0 1.2rem;color:#f1f1f1}
+  .statement>span{box-shadow:none;text-decoration:underline;text-decoration-color:#ffe14d;text-decoration-thickness:.12em;text-underline-offset:.12em}
+  .followers{margin:0 0 1.1rem;flex-wrap:wrap;gap:.3rem}
+  .followers li>*{background:#fff;border-color:#fff;color:#0b0b0b}
+  .actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.7rem 1rem}
+  .actions .button{background:#fff;color:#0b0b0b}
+}
+@media (min-width:901px){
+  .hero{position:relative;isolation:isolate}
+  .hero::before{content:"";position:absolute;z-index:-1;width:600px;height:600px;border-radius:50%;right:-40px;top:96px;background:radial-gradient(circle at 45% 40%,var(--o2),var(--o1) 72%)}
+}
+
+/* ===== Mix 1: resto del sito ===== */
+/* Allineamento leggero del resto del sito alla prima pagina: stessa struttura, stessi contenuti */
+:root{--nero:#0e0e0e}
+
+/* titoli di sezione: sans deciso e nero, come la frase grande della hero (niente piu' serif) */
+main h2, footer h2{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:900;letter-spacing:-.03em;line-height:1}
+.section-head h2, footer h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+
+/* adesivi (riquadri colorati, bordi, ombre, inclinazioni) tolti: titoli puliti */
+.finder p,#lingua-titolo,#chi-titolo,#kit-titolo{border:0;box-shadow:none;rotate:none;padding:0;background:none;text-transform:none;letter-spacing:-.02em}
+#chi-titolo,#kit-titolo{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1;margin:0 0 .6rem;color:var(--ink)}
+.finder p,#lingua-titolo{font-size:clamp(1.05rem,2vw,1.3rem);letter-spacing:-.01em;color:var(--ink)}
+
+/* frasi sulla foto dello showreel: dritte, nero e arancione */
+.pb{border:0;box-shadow:none;rotate:none;border-radius:.35rem}
+.pb1{background:var(--nero);color:#fff;margin-left:0}
+.pb2{background:var(--o1);color:var(--nero);margin-left:1.1rem}
+
+/* faccione: cerchio arancione senza ombra da adesivo */
+.about-cutout{box-shadow:none}
+
+/* lingue sulla foto del vulcano: etichette dritte, bianche o nere */
+.langs-overlay .langs-title{box-shadow:none;border:0;border-radius:.3rem;background:var(--nero);color:#fff}
+.langs-list li,.langs-list li:nth-child(n){rotate:none;box-shadow:none;border:0;border-radius:.35rem;background:#fff;color:var(--nero)}
+
+/* bottoni sotto la hero come "Watch the videos": pillola nera, testo bianco */
+main .button,.sketch-example .button{background:var(--nero);color:#fff;border:0;box-shadow:none}
+main .button:hover,.sketch-example .button:hover{background:#333}
+.subfilter button{border-color:rgba(14,14,14,.35)}
+.subfilter button[aria-pressed="true"]{background:var(--nero);border-color:var(--nero)}
+.lang-btns button{border-color:var(--nero)}
+.lang-btns button[aria-pressed="true"]{background:var(--nero)}
+
+/* footer: nero pieno come il nero della hero Mix 1, bottoni arancioni */
+footer{background:var(--nero);color:#fff}
+footer .button.light{background:var(--o1);color:var(--nero)}
+footer .button.light:hover{background:var(--o2)}
+.contact-photo img{border-color:var(--o1)}
+.socials a{border-color:var(--o1);color:var(--o1)}
+.socials a:hover{background:var(--o1);color:var(--nero)}
+/* Variante Mix 1: nero e arancione con misura, fondo chiaro, arancione come accento */
+.section-head h2::before,#chi-titolo::before,#kit-titolo::before{content:"";display:block;width:3rem;height:.38rem;border-radius:99px;background:var(--o1);margin:0 0 .7rem}
+.eyebrow{color:var(--nero);opacity:1}
+.eyebrow::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--o1);margin-right:.45rem;vertical-align:.05em}
+.offer h3,.offer-sketch h3{background:linear-gradient(120deg,var(--o1),var(--o2));color:var(--ink);font-weight:900;letter-spacing:-.02em}
+.offer{background:#fff;border:1px solid #e6e1d8}
+.kit{background:#fff;border:1px solid #e6e1d8}
+.group-head h3 span{background:var(--nero)}
+
+/* ===== Lingue opzione H ===== */
+/* H: sfondo arancione sfumato, scritta nera */
+.langs-overlay .langs-title{background:var(--nero)!important;color:#fff!important;box-shadow:none!important;border:0!important}
+.langs-list li,.langs-list li:nth-child(n){background:linear-gradient(120deg,var(--o1),var(--o2))!important;color:var(--nero)!important;box-shadow:none!important;border:0!important}
