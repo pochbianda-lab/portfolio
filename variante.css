@@ -993,3 +993,8 @@ footer .button.light:hover{background:var(--o2)}
 .offer dt{color:#f8783e}
 .offer dd{color:#fff}
 .offer dd.chip{background:linear-gradient(120deg,var(--o1),var(--o2));border-color:transparent;color:#0e0e0e}
+
+/* 28.12: sei loghi collaborazioni, Migros in fondo */
+.logos{grid-template-columns:repeat(6,1fr)}
+
+.logos .logo-migros{order:3}
