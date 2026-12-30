@@ -998,3 +998,54 @@ footer .button.light:hover{background:var(--o2)}
 .logos{grid-template-columns:repeat(6,1fr)}
 
 .logos .logo-migros{order:3}
+
+/* Inizio: base della foto nella hero */
+/* Telefono: linea bianca sotto video e ritratto */
+@media (width < 601px) {
+ .hero-text{position:relative;padding-top:15px}
+ .hero-text::before{
+  content:"";
+  position:absolute;
+  box-sizing:border-box;
+  top:.2rem;
+  left:-.9rem;
+  right:-.9rem;
+  height:2px;
+  background:#faf7ef;
+  z-index:4;
+  pointer-events:none;
+ }
+ .phone{translate:0 -3px}
+}
+
+/* Tablet: testo sotto il ritratto, linea nella colonna destra per non coprire il video */
+@media (601px <= width < 901px) {
+ .hero-text{position:relative;padding-top:15px}
+ .hero-text::before{
+  content:"";
+  position:absolute;
+  box-sizing:border-box;
+  top:0;
+  left:0;
+  right:-.8rem;
+  height:2px;
+  background:#faf7ef;
+  z-index:4;
+  pointer-events:none;
+ }
+ /* Nasconde il cerchio sotto la linea, dietro al testo */
+ .hero::after{
+  content:"";
+  position:absolute;
+  grid-column:1 / -1;
+  grid-row:3 / 5;
+  top:0;
+  bottom:-.9rem;
+  left:-.8rem;
+  right:-.8rem;
+  background:#0e0e0e;
+  z-index:-1;
+  pointer-events:none;
+ }
+}
+/* Fine: base della foto nella hero */
